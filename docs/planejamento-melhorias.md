@@ -21,7 +21,7 @@ Este é o resumo em etapas. Os detalhes técnicos (arquivos, funções e testes)
 | 0 Preparação | Feita |
 | 1 Cálculo de lucro | **Pronta** (revisada, no GitHub) |
 | 2 Importar CSV da Shopee | **Pronta** (falta testar com um arquivo real da Shopee) |
-| 3 e 4 Vendas e Visão geral | Cálculos prontos e revisados; telas em construção |
+| 3 e 4 Vendas e Visão geral | **Prontas** (revisadas; falta testar com vendas reais) |
 | 5, 6, 7 | Ainda não começadas |
 
 O código está no branch `fase-1-base` (PR #1), não no `main`.
