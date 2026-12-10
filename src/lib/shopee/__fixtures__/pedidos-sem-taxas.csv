@@ -1,0 +1,4 @@
+ID do pedido,Status do pedido,Data de criação do pedido,Nº de referência do SKU,Nome do Produto,Quantidade,Preço acordado
+2612030001,Concluído,03/12/2026 11:00,CAM-ONCA-PRE-M,Camiseta Onça,1,100.00
+2612030002,Devolvido,03/12/2026 12:00,,Caneca Lobo,2,30.00
+2612030003,Aguardando algo estranho,04/12/2026 12:00,CAM-ONCA-PRE-G,Camiseta Onça,1,80.00
