@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatarBRL, parseValorBR } from "@/lib/catalogo/dinheiro";
+import {
+  centavosParaReais,
+  formatarBRL,
+  parseValorBR,
+  reaisParaCentavos,
+} from "@/lib/catalogo/dinheiro";
 
 describe("parseValorBR", () => {
   it.each([
@@ -59,5 +64,39 @@ describe("formatarBRL", () => {
     [-3850, "-R$ 38,50"],
   ])("formata %i centavos como %j", (centavos, esperado) => {
     expect(comEspacoComum(formatarBRL(centavos))).toBe(esperado);
+  });
+});
+
+describe("centavosParaReais", () => {
+  it.each([
+    [0, 0],
+    [29, 0.29],
+    [3850, 38.5],
+    [103850, 1038.5],
+  ])("%i centavos -> %d reais", (centavos, reais) => {
+    expect(centavosParaReais(centavos)).toBe(reais);
+  });
+
+  it.each([[0.5], [Number.NaN], [Number.POSITIVE_INFINITY]])(
+    "recusa %d: centavos são sempre inteiros",
+    (valor) => {
+      expect(() => centavosParaReais(valor)).toThrow("centavos");
+    },
+  );
+});
+
+describe("reaisParaCentavos", () => {
+  it.each([
+    [0.29, 29],
+    [1.15, 115],
+    [38.5, 3850],
+    ["19.90", 1990],
+    [1038.5, 103850],
+  ])("%s reais -> %i centavos (sem erro de ponto flutuante)", (reais, centavos) => {
+    expect(reaisParaCentavos(reais)).toBe(centavos);
+  });
+
+  it("recusa valor que não é número", () => {
+    expect(() => reaisParaCentavos("abc")).toThrow("reais");
   });
 });

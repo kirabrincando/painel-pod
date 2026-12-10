@@ -6,6 +6,7 @@
 // diferença: o gerador marca toda coluna da view custo_vigente como anulável,
 // mas as colunas de origem são `not null`, por isso LinhaCusto não usa null.
 import { z } from "zod";
+import { reaisParaCentavos } from "@/lib/catalogo/dinheiro";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 export type Resultado<T> = { ok: true; dados: T } | { ok: false; erro: string };
@@ -66,6 +67,8 @@ const TAMANHO_PAGINA = 1000;
 const IDS_POR_CONSULTA = 100;
 
 const ERRO_PRODUTOS = "Não foi possível carregar os produtos. Tente de novo.";
+const ERRO_CUSTO_INVALIDO =
+  "Há um custo com valor inválido no cadastro. Corrija o custo e tente de novo.";
 const ERRO_PRODUTO = "Não foi possível carregar o produto. Tente de novo.";
 
 /** Falha de leitura: detalhe no log do servidor, mensagem simples na tela. */
@@ -124,9 +127,13 @@ function agrupar<T>(linhas: T[], chave: (linha: T) => string) {
   return grupos;
 }
 
-/** numeric(12,2) em reais -> centavos inteiros (0.29 * 100 não dá 29). */
+/** Custo do banco em centavos; valor inválido vira erro simples, não tela quebrada. */
 function emCentavos(custo: number | string): number {
-  return Math.round(Number(custo) * 100);
+  try {
+    return reaisParaCentavos(custo);
+  } catch (erro) {
+    return falhaDeLeitura(ERRO_CUSTO_INVALIDO, erro);
+  }
 }
 
 function montar(

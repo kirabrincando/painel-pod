@@ -13,7 +13,11 @@
 //
 // Dinheiro vira centavos inteiros ao sair daqui, como no resto do app.
 import { z } from "zod";
-import { parseValorBR } from "@/lib/catalogo/dinheiro";
+import {
+  centavosParaReais,
+  parseValorBR,
+  reaisParaCentavos,
+} from "@/lib/catalogo/dinheiro";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 export type Configuracoes = {
@@ -123,7 +127,7 @@ export function lerFormularioConfiguracoes(
       erro = { erro: MENSAGEM_DINHEIRO, campo };
       return undefined;
     }
-    return centavos / 100;
+    return centavosParaReais(centavos);
   }
 
   const imposto = percentual(
@@ -189,7 +193,7 @@ function ou<T>(esquema: z.ZodType<T>, valor: unknown): T | null {
 }
 
 function centavos(reais: number | null): number | null {
-  return reais === null ? null : Math.round(reais * 100);
+  return reais === null ? null : reaisParaCentavos(reais);
 }
 
 function falhaDeLeitura(mensagem: string, erro: unknown): never {

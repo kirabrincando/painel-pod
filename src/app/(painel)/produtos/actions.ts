@@ -5,6 +5,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { exigirMembro } from "@/lib/auth/membro";
+import { centavosParaReais } from "@/lib/catalogo/dinheiro";
 import {
   esquemaCusto,
   esquemaProduto,
@@ -93,6 +94,17 @@ function lerProduto(form: FormData) {
       ...(situacao !== undefined && { ativo: situacao }),
     },
   };
+}
+
+const CUSTO_FORA_DO_LIMITE = "Esse custo é grande demais. Confira o valor";
+
+/** centavos -> reais sem lançar: valor impossível vira mensagem na tela. */
+function emReais(centavos: number): { reais: number } | null {
+  try {
+    return { reais: centavosParaReais(centavos) };
+  } catch {
+    return null;
+  }
 }
 
 export async function criarProduto(
@@ -248,6 +260,7 @@ export async function adicionarVariacoesEmGrade(
     const fornecedorId = campo(form, "fornecedorId");
     if (!fornecedorId) return falha("Escolha o fornecedor do custo");
     if (!idValido(fornecedorId)) return falha("Fornecedor inválido");
+    if (!emReais(lido.dados.custo)) return falha(CUSTO_FORA_DO_LIMITE);
     custo = { centavos: lido.dados.custo, fornecedorId };
   }
 
@@ -345,7 +358,7 @@ export async function adicionarVariacoesEmGrade(
     criadas.map((v) => ({
       variacao_id: v.id,
       fornecedor_id: fornecedorId,
-      custo: centavos / 100,
+      custo: emReais(centavos)!.reais,
     })),
   );
   if (gravacao.error) {
@@ -371,6 +384,8 @@ export async function registrarCusto(
   const lido = validar(esquemaCusto, { custo: campo(form, "custo") });
   if (!lido.ok) return lido;
   const centavos = lido.dados.custo;
+  const reais = emReais(centavos);
+  if (!reais) return falha(CUSTO_FORA_DO_LIMITE);
 
   const supabase = await criarClienteServidor();
   const { data, error } = await supabase
@@ -378,7 +393,7 @@ export async function registrarCusto(
     .insert({
       variacao_id: variacaoId,
       fornecedor_id: fornecedorId,
-      custo: centavos / 100,
+      custo: reais.reais,
     })
     .select("id")
     .single();

@@ -26,3 +26,26 @@ export function parseValorBR(texto: string): number | null {
 export function formatarBRL(centavos: number): string {
   return formatadorBRL.format(centavos / 100);
 }
+
+/**
+ * Centavos inteiros -> reais com 2 casas, para gravar em numeric(12,2).
+ * Recusa centavos fracionados: arredondar em silêncio esconderia um erro de conta.
+ */
+export function centavosParaReais(centavos: number): number {
+  if (!Number.isSafeInteger(centavos)) {
+    throw new RangeError("O valor em centavos precisa ser um número inteiro");
+  }
+  return centavos / 100;
+}
+
+/** numeric(12,2) em reais -> centavos inteiros (0.29 * 100 não dá 29). */
+export function reaisParaCentavos(reais: number | string): number {
+  const numero = typeof reais === "string" ? Number(reais.trim()) : reais;
+  if (typeof reais === "string" && reais.trim() === "") {
+    throw new RangeError("O valor em reais é inválido");
+  }
+  if (!Number.isFinite(numero)) {
+    throw new RangeError("O valor em reais é inválido");
+  }
+  return Math.round(numero * 100);
+}
