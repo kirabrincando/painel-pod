@@ -1,0 +1,166 @@
+/* Procura classes só em src/: pod-analise/, .superpowers/ e docs/ ficam de fora */
+@import "tailwindcss" source("../");
+
+/*
+ * Tokens do Painel POD. Documentação e contrastes: docs/design-system.md
+ *
+ * Tema: segue o sistema (prefers-color-scheme). Para forçar, use
+ * data-theme="light" ou data-theme="dark" no <html>.
+ */
+
+/* ---------- Tema claro (padrão) ---------- */
+:root {
+  color-scheme: light;
+
+  --cor-fundo: #f5f7fa;
+  --cor-superficie: #ffffff;
+  --cor-texto: #0f172a;
+  --cor-texto-suave: #475569;
+  --cor-primaria: #1d4ed8;
+  --cor-sobre-primaria: #ffffff;
+  --cor-sucesso: #15803d;
+  --cor-alerta: #b45309;
+  --cor-perigo: #b91c1c;
+  --cor-borda: #d5dce5;
+  --cor-borda-campo: #7a8799;
+
+  --canal-ml: #a87e00;
+  --canal-shopee: #d9481f;
+  --canal-loja: #7c3aed;
+
+  --raio: 0.5rem;
+  --sombra: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+}
+
+/* ---------- Tema escuro ---------- */
+/* Os dois blocos abaixo têm os mesmos valores: um vale quando o sistema
+   está escuro (e ninguém forçou o claro), o outro quando data-theme="dark". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --cor-fundo: #0b1120;
+    --cor-superficie: #141c2f;
+    --cor-texto: #e6ebf2;
+    --cor-texto-suave: #9aa6b8;
+    --cor-primaria: #60a5fa;
+    --cor-sobre-primaria: #0b1120;
+    --cor-sucesso: #4ade80;
+    --cor-alerta: #fbbf24;
+    --cor-perigo: #f87171;
+    --cor-borda: #2b3649;
+    --cor-borda-campo: #64748b;
+
+    --canal-ml: #ffd60a;
+    --canal-shopee: #ff7a4d;
+    --canal-loja: #a78bfa;
+
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cor-fundo: #0b1120;
+  --cor-superficie: #141c2f;
+  --cor-texto: #e6ebf2;
+  --cor-texto-suave: #9aa6b8;
+  --cor-primaria: #60a5fa;
+  --cor-sobre-primaria: #0b1120;
+  --cor-sucesso: #4ade80;
+  --cor-alerta: #fbbf24;
+  --cor-perigo: #f87171;
+  --cor-borda: #2b3649;
+  --cor-borda-campo: #64748b;
+
+  --canal-ml: #ffd60a;
+  --canal-shopee: #ff7a4d;
+  --canal-loja: #a78bfa;
+
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+/* A variante dark: do Tailwind segue a mesma regra dos tokens.
+   Quase nunca é preciso: os tokens já trocam sozinhos. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* ---------- Tokens no tema do Tailwind ---------- */
+/* Gera classes como bg-fundo, bg-superficie, text-texto, text-texto-suave,
+   bg-primaria, text-sucesso, border-borda, bg-canal-ml, rounded-padrao,
+   shadow-padrao e font-sans. */
+@theme inline {
+  --color-fundo: var(--cor-fundo);
+  --color-superficie: var(--cor-superficie);
+  --color-texto: var(--cor-texto);
+  --color-texto-suave: var(--cor-texto-suave);
+  --color-primaria: var(--cor-primaria);
+  --color-sobre-primaria: var(--cor-sobre-primaria);
+  --color-sucesso: var(--cor-sucesso);
+  --color-alerta: var(--cor-alerta);
+  --color-perigo: var(--cor-perigo);
+  --color-borda: var(--cor-borda);
+  --color-borda-campo: var(--cor-borda-campo);
+
+  --color-canal-ml: var(--canal-ml);
+  --color-canal-shopee: var(--canal-shopee);
+  --color-canal-loja: var(--canal-loja);
+
+  --radius-padrao: var(--raio);
+  --shadow-padrao: var(--sombra);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Sem o clarão cinza do toque no celular; cada controle tem seu :active. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Toque responde na hora (sem esperar o duplo toque de zoom). */
+  a,
+  button,
+  [role="button"],
+  label {
+    touch-action: manipulation;
+  }
+
+  /* Segurar o dedo num botão não seleciona o texto dele. */
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--font-sans);
+    /* Algarismos de largura fixa: valores em coluna ficam alinhados e
+       não "pulam" quando mudam. */
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--cor-primaria) 25%, transparent);
+  }
+}

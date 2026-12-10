@@ -1,0 +1,4 @@
+ID do pedido,Status do pedido,Data de criação do pedido,Nº de referência do SKU,Nome do Produto,Quantidade,Preço acordado,Desconto do vendedor,Taxa de comissão,Taxa de serviço,Taxa de transação,Frete pago pelo vendedor,Data de cancelamento
+2612010001,Concluído,01/12/2026 10:30,CAM-ONCA-PRE-M,"Camiseta Onça, preta",2,64.95,5.00,18.00,2.60,0.00,7.50,
+2612010001,Concluído,01/12/2026 10:30,CAM-ONCA-BRA-G,"Camiseta Onça, branca",1,64.95,5.00,18.00,2.60,0.00,7.50,
+2612010002,Cancelado,02/12/2026 09:00,CAM-LOBO-PRE-P,Camiseta Lobo,1,59.90,0.00,8.00,1.20,0.00,0.00,02/12/2026 15:45

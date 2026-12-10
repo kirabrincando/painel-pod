@@ -1,0 +1,3 @@
+﻿ID do pedido;Status do pedido;Data de criação do pedido;Número de referência SKU;Nome do Produto;Quantidade;Preço acordado;Taxa de comissão;Taxa de serviço;Taxa de transação
+2612020001;A enviar;2026-12-02 08:15:00;CAM-ONCA-PRE-M;Camiseta Onça;1;"R$ 1.234,56";"R$ 172,84";"R$ 24,69";"R$ 0,00"
+2612020002;Enviado;03/12/2026 21:10;CAM-LOBO-PRE-P;Camiseta Lobo;3;59,90;"R$ 25,16";"R$ 3,59";"R$ 0,00"
