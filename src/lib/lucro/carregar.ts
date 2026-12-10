@@ -50,6 +50,9 @@ type LinhaItem = {
   variacao_id: string | null;
   quantidade: number;
   preco_unitario: number;
+  /** Só para a tela de detalhe; o cálculo não usa. */
+  titulo?: string;
+  chave_externa?: string;
 };
 type LinhaLigacao = {
   pedido_id: string;
@@ -145,22 +148,36 @@ export function montarPedidosParaLucro(d: {
   });
 }
 
-async function lerImposto(cliente: Cliente): Promise<number> {
+/** Janela padrão (decisão 14 do plano) quando a configuração falta ou é inválida. */
+export const HORAS_ALERTA_PADRAO = 48;
+
+/** Imposto e janela do alerta "sem fornecedor", lidos de `configuracoes` numa consulta só. */
+export async function lerConfigDoLucro(
+  cliente: Cliente,
+): Promise<{ imposto: number; horasAlertaSemFornecedor: number }> {
   const linhas = await lerTudo<{ chave: string; valor: unknown }>(
     (de, ate) =>
       cliente
         .from("configuracoes")
         .select("chave, valor")
-        .eq("chave", "imposto_percentual")
+        .in("chave", ["imposto_percentual", "horas_alerta_sem_fornecedor"])
         .order("chave")
         .range(de, ate),
     ERRO_CONFIG,
   );
-  const valor = linhas[0]?.valor;
-  if (typeof valor !== "number" || !(valor >= 0 && valor <= 100)) {
+  const valorDe = (chave: string) => linhas.find((l) => l.chave === chave)?.valor;
+  const imposto = valorDe("imposto_percentual");
+  if (typeof imposto !== "number" || !(imposto >= 0 && imposto <= 100)) {
     throw new Error(ERRO_SEM_IMPOSTO);
   }
-  return valor;
+  const horas = valorDe("horas_alerta_sem_fornecedor");
+  return {
+    imposto,
+    horasAlertaSemFornecedor:
+      typeof horas === "number" && Number.isFinite(horas) && horas > 0
+        ? horas
+        : HORAS_ALERTA_PADRAO,
+  };
 }
 
 async function lerFornecedorPadrao(cliente: Cliente): Promise<string | null> {
@@ -186,18 +203,32 @@ export type AvisosDoPeriodo = {
   estornosSemData: number;
 };
 
-const STATUS_COM_VENDA = new Set<StatusPedido>([
+export const STATUS_COM_VENDA = new Set<StatusPedido>([
   "pago",
   "enviado",
   "entregue",
   "em_reclamacao",
 ]);
 
-/** Contadores que o diagnóstico precisa para não esconder o que o cálculo ignora. */
+const MS_HORA = 3_600_000;
+
+/** Horas inteiras desde a venda (arredondadas para baixo); nunca negativo. */
+export function horasDesde(dataIso: string, agora: Date): number {
+  return Math.max(0, Math.floor((agora.getTime() - Date.parse(dataIso)) / MS_HORA));
+}
+
+/**
+ * Contadores que o diagnóstico precisa para não esconder o que o cálculo ignora.
+ * Pedido sem fornecedor só entra depois da janela de horas (padrão 48 h):
+ * pedido de minutos atrás ainda não é problema.
+ */
 export function contarAvisos(
   pedidos: PedidoParaLucro[],
   p: Periodo,
+  opcoes: { agora?: Date; horasAlertaSemFornecedor?: number } = {},
 ): AvisosDoPeriodo {
+  const agora = opcoes.agora ?? new Date();
+  const limiteHoras = opcoes.horasAlertaSemFornecedor ?? HORAS_ALERTA_PADRAO;
   const noPeriodo = (iso: string) => {
     const dia = diaBR(iso);
     return dia >= p.inicio && dia <= p.fim;
@@ -217,7 +248,8 @@ export function contarAvisos(
     } else if (
       STATUS_COM_VENDA.has(x.status) &&
       x.produzido === null &&
-      noPeriodo(x.dataVenda)
+      noPeriodo(x.dataVenda) &&
+      (agora.getTime() - Date.parse(x.dataVenda)) / MS_HORA > limiteHoras
     ) {
       avisos.pedidosSemFornecedor += 1;
     }
@@ -241,14 +273,14 @@ export async function carregarLancamentos(
 export async function carregarLancamentosComAvisos(
   cliente: Cliente,
   p: Periodo,
+  agora: Date = new Date(),
 ): Promise<{ lancamentos: Lancamento[]; avisos: AvisosDoPeriodo }> {
   const vazio: AvisosDoPeriodo = {
     cancelamentosSemProducaoConfirmada: 0,
     pedidosSemFornecedor: 0,
     estornosSemData: 0,
   };
-  const imposto = await lerImposto(cliente);
-  const fornecedorPadraoId = await lerFornecedorPadrao(cliente);
+  const { imposto, horasAlertaSemFornecedor } = await lerConfigDoLucro(cliente);
 
   const de = `${somarDias(p.inicio, -1)}T00:00:00.000Z`;
   const ate = `${somarDias(p.fim, 2)}T00:00:00.000Z`;
@@ -259,9 +291,7 @@ export async function carregarLancamentosComAvisos(
     (a, b) =>
       cliente
         .from("pedidos")
-        .select(
-          "id, canal, status, data_venda, cancelado_em, devolvido_em, receita, desconto, taxa_canal, frete_vendedor, taxa_estimada, frete_estimado",
-        )
+        .select(COLUNAS_PEDIDO)
         .or(
           [
             naJanela("data_venda"),
@@ -274,6 +304,54 @@ export async function carregarLancamentosComAvisos(
     ERRO_PEDIDOS,
   );
   if (pedidos.length === 0) return { lancamentos: [], avisos: vazio };
+  const paraLucro = await montarDosPedidos(cliente, pedidos);
+  return {
+    lancamentos: paraLucro
+      .flatMap((pedido) => lancamentosDoPedido(pedido, imposto))
+      .filter((l) => l.dia >= p.inicio && l.dia <= p.fim),
+    avisos: contarAvisos(paraLucro, p, { agora, horasAlertaSemFornecedor }),
+  };
+}
+
+const COLUNAS_PEDIDO =
+  "id, canal, status, data_venda, cancelado_em, devolvido_em, receita, desconto, taxa_canal, frete_vendedor, taxa_estimada, frete_estimado";
+
+/** Pedidos (e itens, ligações e custos) pelos IDs, prontos para o cálculo. */
+export async function carregarPedidosParaLucro(
+  cliente: Cliente,
+  ids: string[],
+): Promise<{
+  pedidos: PedidoParaLucro[];
+  itens: Map<string, { titulo: string; chaveExterna: string }[]>;
+}> {
+  const linhas = await lerPorLotes<LinhaPedido>(
+    ids,
+    (lote, a, b) =>
+      cliente
+        .from("pedidos")
+        .select(COLUNAS_PEDIDO)
+        .in("id", lote)
+        .order("id")
+        .range(a, b),
+    ERRO_PEDIDOS,
+  );
+  const itensBrutos: LinhaItem[] = [];
+  const pedidos = await montarDosPedidos(cliente, linhas, itensBrutos);
+  const itens = new Map<string, { titulo: string; chaveExterna: string }[]>();
+  for (const i of itensBrutos) {
+    const lista = itens.get(i.pedido_id) ?? [];
+    lista.push({ titulo: i.titulo ?? "", chaveExterna: i.chave_externa ?? "" });
+    itens.set(i.pedido_id, lista);
+  }
+  return { pedidos, itens };
+}
+
+async function montarDosPedidos(
+  cliente: Cliente,
+  pedidos: LinhaPedido[],
+  itensDestino?: LinhaItem[],
+): Promise<PedidoParaLucro[]> {
+  const fornecedorPadraoId = await lerFornecedorPadrao(cliente);
   const pedidoIds = pedidos.map((x) => x.id);
 
   const [itens, ligacoes] = await Promise.all([
@@ -282,7 +360,7 @@ export async function carregarLancamentosComAvisos(
       (lote, a, b) =>
         cliente
           .from("itens_pedido")
-          .select("pedido_id, variacao_id, quantidade, preco_unitario")
+          .select("pedido_id, variacao_id, quantidade, preco_unitario, titulo, chave_externa")
           .in("pedido_id", lote)
           .order("id")
           .range(a, b),
@@ -332,7 +410,8 @@ export async function carregarLancamentosComAvisos(
     ),
   ]);
 
-  const paraLucro = montarPedidosParaLucro({
+  itensDestino?.push(...itens);
+  return montarPedidosParaLucro({
     pedidos,
     itens,
     ligacoes,
@@ -340,10 +419,4 @@ export async function carregarLancamentosComAvisos(
     variacoes,
     fornecedorPadraoId,
   });
-  return {
-    lancamentos: paraLucro
-      .flatMap((pedido) => lancamentosDoPedido(pedido, imposto))
-      .filter((l) => l.dia >= p.inicio && l.dia <= p.fim),
-    avisos: contarAvisos(paraLucro, p),
-  };
 }

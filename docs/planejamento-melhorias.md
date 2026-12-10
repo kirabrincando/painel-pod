@@ -14,6 +14,18 @@ Este é o resumo em etapas. Os detalhes técnicos (arquivos, funções e testes)
 | Banco para pedidos e integrações (`0002_pedidos_integracoes.sql`) | Aplicado e conferido no Supabase (10/12) |
 | Visão geral, Vendas, Fornecedores, Importar | Telas vazias |
 
+## Andamento (atualizado em 10/12)
+
+| Etapa | Situação |
+|---|---|
+| 0 Preparação | Feita |
+| 1 Cálculo de lucro | **Pronta** (revisada, no GitHub) |
+| 2 Importar CSV da Shopee | **Pronta** (falta testar com um arquivo real da Shopee) |
+| 3 e 4 Vendas e Visão geral | Cálculos prontos e revisados; telas em construção |
+| 5, 6, 7 | Ainda não começadas |
+
+O código está no branch `fase-1-base` (PR #1), não no `main`.
+
 ## Resumo das etapas
 
 | # | Etapa | O que vocês ganham | Tamanho | Depende de |
