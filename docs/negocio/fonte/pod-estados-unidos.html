@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Print on demand nos Estados Unidos: planejamento</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --tinta:#14213d; --texto:#2b3445; --suave:#5d6b82; --linha:#e3e8f0; --fundo:#f6f8fc;
+    --coral:#ff6b4a; --coral-c:#fff0eb; --azul:#2563eb; --azul-c:#eaf1ff;
+    --verde:#0f9d76; --verde-c:#e6f7f1; --ambar:#f2a516; --ambar-c:#fff6e0;
+    --roxo:#7c4dff; --roxo-c:#f1ecff;
+  }
+  *{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  html,body{margin:0; padding:0;}
+  body{font-family:"Segoe UI", "Segoe UI Variable", Arial, sans-serif; color:var(--texto); font-size:10.4pt; line-height:1.5;}
+  .pagina{width:210mm; height:297mm; padding:15mm 16mm 16mm; position:relative; overflow:hidden; page-break-after:always; break-after:page;}
+  .pagina:last-child{page-break-after:auto; break-after:auto;}
+  .rodape{position:absolute; bottom:8mm; left:16mm; right:16mm; display:flex; justify-content:space-between; font-size:8pt; color:var(--suave); border-top:1px solid var(--linha); padding-top:2mm;}
+  h1,h2,h3{color:var(--tinta); margin:0; line-height:1.2;}
+  h2{font-size:21pt; font-weight:800; letter-spacing:-.3px;}
+  h3{font-size:12.5pt; font-weight:700; margin:5mm 0 2mm;}
+  p{margin:0 0 2.6mm;}
+  .faixa{display:flex; align-items:center; gap:4mm; margin-bottom:5mm;}
+  .num{width:13mm; height:13mm; border-radius:4mm; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16pt; color:#fff;}
+  .sub{color:var(--suave); font-size:10pt; margin-top:1mm;}
+  .caixa{border-radius:3.5mm; padding:3.5mm 4.5mm; margin:3mm 0; border-left:5px solid;}
+  .caixa b.t{display:block; margin-bottom:1mm; color:var(--tinta);}
+  .dica{background:var(--verde-c); border-color:var(--verde);}
+  .atencao{background:var(--ambar-c); border-color:var(--ambar);}
+  .info{background:var(--azul-c); border-color:var(--azul);}
+  .alerta{background:var(--coral-c); border-color:var(--coral);}
+  .grade2{display:grid; grid-template-columns:1fr 1fr; gap:4mm;}
+  .grade3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:3.5mm;}
+  .cartao{background:var(--fundo); border:1px solid var(--linha); border-radius:3.5mm; padding:3.5mm 4mm;}
+  .cartao h4{margin:0 0 1.5mm; font-size:11pt; color:var(--tinta);}
+  .grande{font-size:24pt; font-weight:800; line-height:1; color:var(--tinta);}
+  table{width:100%; border-collapse:separate; border-spacing:0; font-size:8.9pt; margin:2mm 0 3mm;}
+  th{background:var(--tinta); color:#fff; text-align:left; padding:2.2mm 2.4mm; font-weight:600;}
+  th:first-child{border-top-left-radius:2.5mm;} th:last-child{border-top-right-radius:2.5mm;}
+  td{padding:2mm 2.4mm; border-bottom:1px solid var(--linha); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfe;}
+  .sim{color:var(--verde); font-weight:700;} .nao{color:#c2410c; font-weight:700;} .talvez{color:#a16207; font-weight:700;}
+  .selo{display:inline-block; padding:.4mm 2.2mm; border-radius:10mm; font-size:7.8pt; font-weight:700;}
+  .s-verde{background:var(--verde-c); color:var(--verde);} .s-azul{background:var(--azul-c); color:var(--azul);}
+  .s-ambar{background:var(--ambar-c); color:#a16207;} .s-coral{background:var(--coral-c); color:#c2410c;} .s-roxo{background:var(--roxo-c); color:var(--roxo);}
+  ul{margin:0 0 2.6mm; padding-left:5mm;} li{margin-bottom:1mm;}
+  .est{color:#a16207; font-weight:600; font-size:8.6pt;}
+  .opcao{border-radius:4mm; padding:4mm; color:var(--texto); border:1.5px solid;}
+  .opcao h4{margin:0 0 1mm; font-size:12.5pt;}
+  .passos{counter-reset:p; list-style:none; padding:0;}
+  .passos li{counter-increment:p; position:relative; padding-left:9mm; margin-bottom:2mm;}
+  .passos li::before{content:counter(p); position:absolute; left:0; top:-.3mm; width:6mm; height:6mm; border-radius:50%; background:var(--coral); color:#fff; font-weight:700; font-size:8.5pt; display:flex; align-items:center; justify-content:center;}
+  .check li{list-style:none; position:relative; padding-left:7mm;}
+  .check{padding-left:0;}
+  .check li::before{content:""; position:absolute; left:0; top:1mm; width:3.6mm; height:3.6mm; border:1.6px solid var(--verde); border-radius:1mm;}
+  .indice a{display:flex; justify-content:space-between; color:var(--texto); text-decoration:none; padding:2.4mm 0; border-bottom:1px dashed var(--linha); font-size:11pt;}
+  .indice a span:first-child b{color:var(--coral); margin-right:3mm;}
+  .fontes{font-size:8.2pt; line-height:1.45;} .fontes li{margin-bottom:.8mm; word-break:break-all;}
+</style>
+</head>
+<body>
+
+<!-- ================= CAPA ================= -->
+<section class="pagina" style="padding:0; background:linear-gradient(160deg,#14213d 0%,#1d3264 55%,#2b2f77 100%); color:#fff;">
+  <svg width="210mm" height="297mm" viewBox="0 0 210 297" style="position:absolute; inset:0">
+    <circle cx="178" cy="40" r="58" fill="#ff6b4a" opacity=".16"/>
+    <circle cx="20" cy="270" r="70" fill="#2563eb" opacity=".22"/>
+    <circle cx="160" cy="250" r="30" fill="#f2a516" opacity=".18"/>
+    <!-- grade de pontos -->
+    <g fill="#ffffff" opacity=".12">
+      <circle cx="20" cy="30" r=".8"/><circle cx="30" cy="30" r=".8"/><circle cx="40" cy="30" r=".8"/><circle cx="50" cy="30" r=".8"/>
+      <circle cx="20" cy="40" r=".8"/><circle cx="30" cy="40" r=".8"/><circle cx="40" cy="40" r=".8"/><circle cx="50" cy="40" r=".8"/>
+      <circle cx="20" cy="50" r=".8"/><circle cx="30" cy="50" r=".8"/><circle cx="40" cy="50" r=".8"/><circle cx="50" cy="50" r=".8"/>
+    </g>
+    <!-- camiseta -->
+    <g transform="translate(108 92)">
+      <path d="M22 0 L38 0 Q40 8 50 8 Q60 8 62 0 L78 0 L100 18 L88 34 L78 27 L78 96 L22 96 L22 27 L12 34 L0 18 Z" fill="#ffffff"/>
+      <path d="M38 0 Q40 8 50 8 Q60 8 62 0" fill="none" stroke="#d7dceb" stroke-width="1.4"/>
+      <circle cx="50" cy="52" r="17" fill="#ff6b4a"/>
+      <path d="M38 58 L46 46 L52 54 L57 48 L64 58 Z" fill="#14213d"/>
+      <circle cx="56" cy="44" r="3" fill="#f2a516"/>
+    </g>
+    <!-- caixa e seta de envio -->
+    <g transform="translate(60 168)">
+      <rect x="0" y="0" width="34" height="26" rx="3" fill="#f2a516"/>
+      <path d="M0 9 H34" stroke="#c98510" stroke-width="1.2"/>
+      <path d="M17 0 V9" stroke="#c98510" stroke-width="1.2"/>
+    </g>
+    <path d="M100 185 C 120 200, 140 200, 162 186" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 3" opacity=".7"/>
+    <path d="M160 181 L164 186 L158 189" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".7"/>
+  </svg>
+  <div style="position:absolute; left:16mm; top:24mm; right:16mm;">
+    <span class="selo" style="background:rgba(255,255,255,.14); color:#fff">PLANEJAMENTO · 10/12/2026</span>
+  </div>
+  <div style="position:absolute; left:16mm; top:212mm; right:16mm;">
+    <div style="font-size:12pt; color:#ffb4a3; font-weight:700; letter-spacing:.5px">PRINT ON DEMAND</div>
+    <h1 style="color:#fff; font-size:34pt; font-weight:800; letter-spacing:-.6px; margin:2mm 0 4mm">Vender nos Estados Unidos,<br>com automação</h1>
+    <p style="font-size:12pt; color:#d6dcf0; max-width:150mm">Os melhores fornecedores grátis com integração, quanto sobra por peça, três jeitos de começar e como tudo isso entra no nosso painel.</p>
+  </div>
+  <div style="position:absolute; left:16mm; bottom:12mm; font-size:8.5pt; color:#aab4d4">Documento interno dos sócios · não é aconselhamento jurídico nem contábil</div>
+</section>
+
+<!-- ================= ÍNDICE + RESUMO ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--tinta)">★</div><div><h2>Resumo em 1 minuto</h2><div class="sub">Se for ler só uma página, leia esta.</div></div></div>
+  <div class="grade3">
+    <div class="cartao" style="border-top:4px solid var(--verde)"><div class="grande">R$ 0</div><p style="margin-top:1.5mm">de mensalidade para testar: fornecedor, integração e API grátis.</p></div>
+    <div class="cartao" style="border-top:4px solid var(--azul)"><div class="grande">US$ 8–10</div><p style="margin-top:1.5mm">de sobra por camiseta de US$ 24,99 no Etsy, antes do imposto no Brasil. <span class="est">[estimativa]</span></p></div>
+    <div class="cartao" style="border-top:4px solid var(--coral)"><div class="grande">90 dias</div><p style="margin-top:1.5mm">de teste, com metas claras, antes de abrir CNPJ ou gastar com anúncio.</p></div>
+  </div>
+  <div class="caixa info"><b class="t">A recomendação</b>
+    Começar pelo <b>Etsy + Printify</b> (plano grátis, fábrica nos EUA, integração pronta e API aberta). O pedido vai sozinho do Etsy para a gráfica; o <b>nosso painel</b> lê os pedidos e custos pela API e mostra o lucro em reais. Printful e Gelato ficam como segunda opção (mais qualidade ou alcance global).</div>
+  <div class="caixa atencao"><b class="t">O que pede cuidado</b>
+    Só arte própria (marca registrada derruba a loja), margem apertada com anúncio pago, atendimento em inglês e imposto no Brasil (carnê-leão). Converse com um contador antes de receber a primeira venda.</div>
+  <h3 style="margin-top:7mm">Índice</h3>
+  <div class="indice">
+    <a><span><b>1</b>Como funciona o print on demand nos EUA</span><span>3</span></a>
+    <a><span><b>2</b>Os melhores fornecedores (grátis e com automação)</span><span>4</span></a>
+    <a><span><b>3</b>Comparação de custo e lucro por peça</span><span>6</span></a>
+    <a><span><b>4</b>Onde vender</span><span>7</span></a>
+    <a><span><b>5</b>Dinheiro, impostos e regras (visão do Brasil)</span><span>8</span></a>
+    <a><span><b>6</b>Três opções de implementação</span><span>9</span></a>
+    <a><span><b>7</b>Como entra no nosso painel</span><span>10</span></a>
+    <a><span><b>8</b>Plano em fases, metas e checklist</span><span>11</span></a>
+    <a><span><b>9</b>Riscos, o que não foi confirmado e fontes</span><span>13</span></a>
+  </div>
+  <div class="rodape"><span>Print on demand nos EUA · planejamento</span><span>2</span></div>
+</section>
+
+<!-- ================= 1. COMO FUNCIONA ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--coral)">1</div><div><h2>Como funciona</h2><div class="sub">O mesmo modelo da Montink, só que com fábrica lá.</div></div></div>
+  <p><b>Print on demand (POD)</b> é vender sem estoque: o cliente compra, a gráfica imprime aquela peça e envia direto para ele. Nós pagamos só o custo da peça e do frete, depois da venda. Para os EUA, o segredo é usar um fornecedor <b>com produção nos EUA</b>: mandar camiseta do Brasil seria lento, caro e com imposto de importação para o cliente.</p>
+  <h3>O caminho de um pedido automatizado</h3>
+  <svg viewBox="0 0 180 78" width="100%" style="margin:1mm 0 2mm">
+    <defs><marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5d6b82"/></marker></defs>
+    <!-- nós -->
+    <g font-family="Segoe UI, Arial" text-anchor="middle">
+      <rect x="2" y="12" width="32" height="26" rx="4" fill="#eaf1ff"/><text x="18" y="23" font-size="4" font-weight="700" fill="#14213d">Cliente</text><text x="18" y="29" font-size="3" fill="#5d6b82">compra nos EUA</text>
+      <rect x="49" y="12" width="32" height="26" rx="4" fill="#fff0eb"/><text x="65" y="23" font-size="4" font-weight="700" fill="#14213d">Etsy / loja</text><text x="65" y="29" font-size="3" fill="#5d6b82">recebe e cobra</text>
+      <rect x="96" y="12" width="36" height="26" rx="4" fill="#e6f7f1"/><text x="114" y="23" font-size="4" font-weight="700" fill="#14213d">Fornecedor</text><text x="114" y="29" font-size="3" fill="#5d6b82">imprime e envia</text>
+      <rect x="146" y="12" width="32" height="26" rx="4" fill="#fff6e0"/><text x="162" y="23" font-size="4" font-weight="700" fill="#14213d">Entrega</text><text x="162" y="29" font-size="3" fill="#5d6b82">3 a 7 dias</text>
+      <rect x="70" y="56" width="58" height="19" rx="4" fill="#14213d"/><text x="99" y="65" font-size="4" font-weight="700" fill="#fff">Nosso painel</text><text x="99" y="70.5" font-size="2.9" fill="#c8d0e6">lê pedidos, custos e rastreio</text>
+    </g>
+    <g stroke="#5d6b82" stroke-width=".7" fill="none" marker-end="url(#seta)">
+      <path d="M34 25 H48"/><path d="M81 25 H95"/><path d="M132 25 H145"/>
+      <path d="M65 38 C65 50, 80 56, 86 57" stroke-dasharray="1.6 1.2"/>
+      <path d="M114 38 C114 50, 110 54, 108 56" stroke-dasharray="1.6 1.2"/>
+    </g>
+    <g font-family="Segoe UI, Arial" font-size="2.7" fill="#0f9d76" font-weight="700" text-anchor="middle">
+      <text x="88" y="21">automático</text><text x="139" y="21">rastreio volta</text>
+    </g>
+  </svg>
+  <div class="grade2">
+    <div class="cartao"><h4>O que é API?</h4>Uma "porta" para dois sistemas conversarem sem ninguém copiar e colar. Com a API do fornecedor, o painel pergunta: "quais pedidos chegaram e quanto custaram?".</div>
+    <div class="cartao"><h4>O que é webhook?</h4>O contrário: o fornecedor <b>avisa</b> o painel na hora que algo muda (pedido enviado, rastreio novo). Assim o painel fica em dia sem ficar perguntando.</div>
+  </div>
+  <h3>Quanto tempo leva</h3>
+  <svg viewBox="0 0 180 22" width="100%">
+    <g font-family="Segoe UI, Arial" font-size="3.4">
+      <rect x="0" y="4" width="18" height="8" rx="2" fill="#2563eb"/><text x="9" y="9.3" fill="#fff" text-anchor="middle" font-weight="700">Pedido</text>
+      <rect x="20" y="4" width="55" height="8" rx="2" fill="#ff6b4a"/><text x="47.5" y="9.3" fill="#fff" text-anchor="middle" font-weight="700">Produção: 2 a 5 dias úteis</text>
+      <rect x="77" y="4" width="85" height="8" rx="2" fill="#0f9d76"/><text x="119.5" y="9.3" fill="#fff" text-anchor="middle" font-weight="700">Transporte nos EUA: 3 a 7 dias</text>
+      <text x="0" y="19" fill="#5d6b82">Total típico: 5 a 12 dias até o cliente [estimativa; depende da gráfica e do estado]</text>
+    </g>
+  </svg>
+  <div class="caixa dica"><b class="t">Por que dá para automatizar quase tudo</b>Etsy, Shopify e TikTok Shop já têm integração pronta com os principais fornecedores: o pedido é criado na gráfica sozinho, e o código de rastreio volta para a loja, que avisa o cliente. Sobra para nós: criar a arte, revisar anúncios, responder clientes e <b>acompanhar o lucro</b> (é aí que entra o painel).</div>
+  <div class="rodape"><span>1 · Como funciona</span><span>3</span></div>
+</section>
+
+<!-- ================= 2. FORNECEDORES (1) ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--verde)">2</div><div><h2>Os melhores fornecedores</h2><div class="sub">Todos abaixo têm conta grátis (sem mensalidade obrigatória) e alguma forma de automação.</div></div></div>
+  <table>
+    <tr><th style="width:18%">Fornecedor</th><th style="width:11%">Plano grátis</th><th style="width:16%">API para o painel</th><th style="width:19%">Integração pronta</th><th style="width:12%">Produz nos EUA</th><th>Destaque</th></tr>
+    <tr><td><b>Printify</b></td><td class="sim">Sim</td><td><span class="sim">Sim</span>, com webhooks</td><td>Etsy, Shopify, TikTok Shop, eBay, Woo</td><td class="sim">Sim (rede)</td><td>Mais barato; você escolhe a gráfica</td></tr>
+    <tr><td><b>Printful</b></td><td class="sim">Sim</td><td><span class="sim">Sim</span>, com webhooks</td><td>Etsy, Shopify, TikTok Shop, Amazon, eBay</td><td class="sim">Sim (própria)</td><td>Qualidade mais constante; mais caro</td></tr>
+    <tr><td><b>Gelato</b></td><td class="sim">Sim</td><td><span class="sim">Sim</span>, webhooks e sandbox</td><td>Etsy, Shopify, TikTok Shop, Woo</td><td class="sim">Sim (rede)</td><td>Produz perto do cliente em 30+ países</td></tr>
+    <tr><td><b>Gooten</b></td><td class="talvez">Sem mensalidade*</td><td><span class="sim">Sim</span> (exige programar)</td><td>Etsy, Shopify, TikTok Shop, Woo</td><td class="sim">Sim (rede)</td><td>Bom para casa, caneca e presentes</td></tr>
+    <tr><td><b>SPOD (Spreadshirt)</b></td><td class="sim">Sim</td><td><span class="sim">Sim</span>, API grátis</td><td>Shopify, Etsy (via app), Woo</td><td class="sim">Sim</td><td>Produção rápida; catálogo menor</td></tr>
+    <tr><td><b>CustomCat</b></td><td class="sim">Lite grátis</td><td><span class="talvez">Sim</span> (precisa de dev)</td><td>Shopify, Etsy, Woo</td><td class="sim">Sim (Detroit)</td><td>Camiseta US$ 9,58 no Lite; US$ 6,90 no PRO (US$ 30/mês)</td></tr>
+    <tr><td><b>Prodigi</b></td><td class="sim">Sim</td><td><span class="sim">Sim</span>, API aberta</td><td>Shopify, Etsy, Woo</td><td class="talvez">Não confirmado p/ roupa</td><td>Forte em quadros e pôsteres</td></tr>
+  </table>
+  <p style="font-size:8.3pt; color:var(--suave)">* Fontes divergem sobre o plano grátis da Gooten; o site diz que só cobra pelo que é produzido. Dados de páginas dos fornecedores e de diretórios, acessados em 10/12/2026. Confirmem no cadastro.</p>
+  <h3>E os brasileiros?</h3>
+  <div class="grade2">
+    <div class="cartao"><h4>Montink <span class="selo s-coral">só Brasil</span></h4>Ótima para Mercado Livre e Shopee aqui. Não encontramos API pública documentada, e não produz nos EUA. Para os EUA, não serve.</div>
+    <div class="cartao"><h4>Dimona <span class="selo s-ambar">só Brasil</span></h4>Tem chave de API (usada por integradores como Order Desk e Nuvemshop). Não encontramos produção ou envio para os EUA. Boa alternativa à Montink no Brasil.</div>
+  </div>
+  <div class="caixa info"><b class="t">O que a API dos 3 primeiros permite</b>
+    Ler pedidos e o <b>custo real</b> de cada um (produto + frete), acompanhar status e rastreio, receber webhooks quando algo muda e, se quisermos, criar pedidos. Para o painel, basta <b>ler</b>: nada de mexer em pedidos ou preços sozinho.</div>
+  <div class="rodape"><span>2 · Fornecedores</span><span>4</span></div>
+</section>
+
+<!-- ================= 2. FORNECEDORES (ranking) ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--verde)">2</div><div><h2>O ranking para nós</h2><div class="sub">Critério: grátis + automação com o painel + custo + facilidade para iniciante.</div></div></div>
+  <svg viewBox="0 0 180 86" width="100%">
+    <g font-family="Segoe UI, Arial">
+      <!-- pódio -->
+      <rect x="64" y="30" width="52" height="54" rx="3" fill="#0f9d76"/>
+      <rect x="8" y="44" width="52" height="40" rx="3" fill="#2563eb"/>
+      <rect x="120" y="54" width="52" height="30" rx="3" fill="#7c4dff"/>
+      <text x="90" y="52" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+      <text x="34" y="66" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+      <text x="146" y="74" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+      <text x="90" y="22" font-size="6" font-weight="800" fill="#14213d" text-anchor="middle">Printify</text>
+      <text x="90" y="27" font-size="3.2" fill="#5d6b82" text-anchor="middle">mais barato · API aberta</text>
+      <text x="34" y="36" font-size="6" font-weight="800" fill="#14213d" text-anchor="middle">Printful</text>
+      <text x="34" y="41" font-size="3.2" fill="#5d6b82" text-anchor="middle">qualidade · fábrica própria</text>
+      <text x="146" y="46" font-size="6" font-weight="800" fill="#14213d" text-anchor="middle">Gelato</text>
+      <text x="146" y="51" font-size="3.2" fill="#5d6b82" text-anchor="middle">alcance global</text>
+    </g>
+  </svg>
+  <div class="grade3" style="margin-top:3mm">
+    <div class="cartao" style="border-top:4px solid var(--verde)"><h4>1. Printify</h4><ul><li>Camiseta básica a partir de ~US$ 6,66 <span class="est">[est.]</span></li><li>Integração Etsy pronta e grátis</li><li>API pública com webhooks no plano grátis</li><li><b>Cuidado:</b> qualidade varia por gráfica; escolham uma bem avaliada e peçam amostra</li></ul></div>
+    <div class="cartao" style="border-top:4px solid var(--azul)"><h4>2. Printful</h4><ul><li>Camiseta ~US$ 8,25 a 9,25 <span class="est">[est.]</span></li><li>Fábricas próprias: menos surpresa</li><li>API grátis; pedidos via API nascem como rascunho</li><li>Melhor quando a marca crescer e qualidade pesar mais</li></ul></div>
+    <div class="cartao" style="border-top:4px solid var(--roxo)"><h4>3. Gelato</h4><ul><li>Camiseta ~US$ 8,61 a 9,89 <span class="est">[est.]</span></li><li>Produz no país do cliente (EUA, Europa…)</li><li>API, webhooks e ambiente de teste</li><li>Bom se um dia vendermos fora dos EUA também</li></ul></div>
+  </div>
+  <h3>Menções honrosas</h3>
+  <div class="grade2">
+    <div class="cartao"><span class="selo s-ambar">nicho</span> <b>Gooten</b>: forte em casa e presentes; API pede programador.<br><span class="selo s-azul">rapidez</span> <b>SPOD</b>: API 100% grátis, catálogo de roupa enxuto.</div>
+    <div class="cartao"><span class="selo s-coral">volume</span> <b>CustomCat</b>: fica muito barato no plano pago (US$ 6,90 a camiseta), vale só com volume.<br><span class="selo s-roxo">arte</span> <b>Prodigi</b>: se um dia formos vender quadros e pôsteres.</div>
+  </div>
+  <div class="caixa dica"><b class="t">Dica de ouro</b>Dá para usar <b>dois fornecedores</b> ao mesmo tempo: Printify para camisetas (preço) e Printful ou Gelato para um produto específico (qualidade). O painel junta tudo numa visão só.</div>
+  <div class="rodape"><span>2 · Ranking</span><span>5</span></div>
+</section>
+
+<!-- ================= 3. CUSTO E LUCRO ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--azul)">3</div><div><h2>Quanto sobra por peça</h2><div class="sub">Exemplo: camiseta vendida no Etsy por US$ 24,99 com frete grátis para o cliente.</div></div></div>
+  <h3>Para onde vai cada dólar (com Printify)</h3>
+  <svg viewBox="0 0 180 70" width="100%">
+    <g font-family="Segoe UI, Arial" font-size="3.3">
+      <line x1="10" y1="60" x2="178" y2="60" stroke="#e3e8f0"/>
+      <!-- preço -->
+      <rect x="10" y="10" width="22" height="50" rx="1.5" fill="#14213d"/><text x="21" y="7" text-anchor="middle" font-weight="700" fill="#14213d">24,99</text><text x="21" y="65" text-anchor="middle" fill="#5d6b82">Preço</text>
+      <!-- taxas etsy -->
+      <rect x="38" y="10" width="22" height="7.5" rx="1.5" fill="#ff6b4a"/><text x="49" y="7" text-anchor="middle" font-weight="700" fill="#c2410c">−3,74</text><text x="49" y="65" text-anchor="middle" fill="#5d6b82">Taxas Etsy</text>
+      <!-- produto -->
+      <rect x="66" y="17.5" width="22" height="13.3" rx="1.5" fill="#f2a516"/><text x="77" y="14.5" text-anchor="middle" font-weight="700" fill="#a16207">−6,66</text><text x="77" y="65" text-anchor="middle" fill="#5d6b82">Camiseta</text>
+      <!-- frete -->
+      <rect x="94" y="30.8" width="22" height="8" rx="1.5" fill="#7c4dff"/><text x="105" y="27.8" text-anchor="middle" font-weight="700" fill="#7c4dff">−3,99</text><text x="105" y="65" text-anchor="middle" fill="#5d6b82">Frete EUA</text>
+      <!-- sobra -->
+      <rect x="122" y="38.8" width="22" height="21.2" rx="1.5" fill="#0f9d76"/><text x="133" y="35.8" text-anchor="middle" font-weight="800" fill="#0f9d76">10,60</text><text x="133" y="65" text-anchor="middle" fill="#5d6b82">Sobra (US$)</text>
+      <text x="150" y="47" fill="#14213d" font-weight="700">≈ R$ 58</text><text x="150" y="52" fill="#5d6b82" font-size="2.8">a R$ 5,50/US$</text>
+      <g stroke="#94a3b8" stroke-width=".4" stroke-dasharray="1 1"><line x1="32" y1="10" x2="38" y2="10"/><line x1="60" y1="17.5" x2="66" y2="17.5"/><line x1="88" y1="30.8" x2="94" y2="30.8"/><line x1="116" y1="38.8" x2="122" y2="38.8"/></g>
+    </g>
+  </svg>
+  <p style="font-size:8.4pt; color:var(--suave)">Taxas Etsy <span class="est">[estimativa]</span>: anúncio US$ 0,20 + comissão 6,5% (US$ 1,62) + pagamento ~4% + US$ 0,30 (US$ 1,30) + conversão de moeda ~2,5% (US$ 0,62). Câmbio de R$ 5,50 só como exemplo. Antes do imposto no Brasil.</p>
+  <h3>Sobra por fornecedor na mesma venda (US$)</h3>
+  <svg viewBox="0 0 180 50" width="100%">
+    <g font-family="Segoe UI, Arial" font-size="3.4">
+      <text x="0" y="9" fill="#14213d" font-weight="700">Printify</text><rect x="28" y="5" width="106" height="5.5" rx="1.5" fill="#0f9d76"/><text x="136" y="9.5" fill="#14213d" font-weight="700">10,60</text>
+      <text x="0" y="21" fill="#14213d" font-weight="700">Gelato</text><rect x="28" y="17" width="80" height="5.5" rx="1.5" fill="#7c4dff"/><text x="110" y="21.5" fill="#14213d" font-weight="700">8,01</text>
+      <text x="0" y="33" fill="#14213d" font-weight="700">Printful</text><rect x="28" y="29" width="76.5" height="5.5" rx="1.5" fill="#2563eb"/><text x="106.5" y="33.5" fill="#14213d" font-weight="700">7,65</text>
+      <text x="0" y="45" fill="#14213d" font-weight="700">CustomCat</text><rect x="28" y="41" width="72" height="5.5" rx="1.5" fill="#f2a516"/><text x="102" y="45.5" fill="#14213d" font-weight="700">~7,20</text>
+    </g>
+  </svg>
+  <p style="font-size:8.4pt; color:var(--suave)">Custo médio de camiseta básica + frete da 1ª peça: Printify 6,66+3,99; Gelato 9,25+3,99; Printful 8,75+4,85; CustomCat Lite 9,58+~4,50 <span class="est">[estimativas; confirmar no cadastro, variam por modelo, cor, tamanho e estado]</span>.</p>
+  <div class="caixa alerta"><b class="t">Onde a margem some</b>Anúncio pago (Etsy Ads) pode custar US$ 3 a 8 por venda; devolução por arrependimento sai do nosso bolso; moletons e peças premium custam 2 a 3 vezes mais. Testem primeiro <b>sem anúncio pago</b>.</div>
+  <div class="rodape"><span>3 · Custo e lucro</span><span>6</span></div>
+</section>
+
+<!-- ================= 4. ONDE VENDER ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--roxo)">4</div><div><h2>Onde vender</h2><div class="sub">Começar onde já existe cliente procurando.</div></div></div>
+  <table>
+    <tr><th style="width:17%">Canal</th><th style="width:19%">Aceita brasileiro pessoa física?</th><th style="width:22%">Custos</th><th style="width:14%">Integra com fornecedor</th><th>Para nós</th></tr>
+    <tr><td><b>Etsy</b></td><td class="sim">Sim (verificação de identidade)</td><td>US$ 0,20/anúncio; 6,5% comissão; taxa de pagamento <span class="est">[confirmar]</span></td><td class="sim">Todos</td><td><span class="selo s-verde">começar aqui</span> tráfego pronto, custo quase zero</td></tr>
+    <tr><td><b>Amazon Merch on Demand</b></td><td class="talvez">Não confirmado; exige aprovação</td><td>Sem custo; Amazon produz e paga royalty</td><td>Próprio da Amazon</td><td><span class="selo s-azul">em paralelo</span> pedir cadastro, sem contar com ele</td></tr>
+    <tr><td><b>Shopify (loja própria)</b></td><td class="sim">Sim</td><td>~US$ 29 a 39/mês + anúncios</td><td class="sim">Todos</td><td><span class="selo s-ambar">depois</span> só quando a marca tiver público</td></tr>
+    <tr><td><b>TikTok Shop EUA</b></td><td class="nao">Provavelmente não (PF); depósito citado de US$ 1.500</td><td>Comissões</td><td class="sim">Printify, Printful, Gelato</td><td><span class="selo s-coral">não agora</span></td></tr>
+    <tr><td><b>eBay</b></td><td class="talvez">Sim, mas pouco usado para POD</td><td>Taxa por venda</td><td>Printify, Printful</td><td>Opcional</td></tr>
+  </table>
+  <div class="grade2">
+    <div class="caixa dica" style="margin:0"><b class="t">Por que o Etsy primeiro</b>Clientes já buscam "camiseta personalizada" lá; o Etsy recolhe o imposto de venda americano (sales tax) por nós; integração com o Printify é grátis e cria o anúncio a partir do produto.</div>
+    <div class="caixa atencao" style="margin:0"><b class="t">Regras do Etsy para POD</b>Arte tem que ser nossa; é obrigatório informar o "parceiro de produção" (o fornecedor) no anúncio; nada de marcas, personagens, times ou celebridades.</div>
+  </div>
+  <h3>Como escolher um nicho</h3>
+  <svg viewBox="0 0 180 40" width="100%">
+    <g font-family="Segoe UI, Arial" text-anchor="middle">
+      <circle cx="60" cy="20" r="17" fill="#2563eb" opacity=".22"/><circle cx="90" cy="20" r="17" fill="#ff6b4a" opacity=".22"/><circle cx="120" cy="20" r="17" fill="#0f9d76" opacity=".22"/>
+      <text x="52" y="21" font-size="3.6" font-weight="700" fill="#1d4ed8">Gostamos</text>
+      <text x="90" y="8" font-size="3.6" font-weight="700" fill="#c2410c">Tem busca</text>
+      <text x="128" y="21" font-size="3.6" font-weight="700" fill="#0a7a5c">Pouca briga</text>
+      <text x="90" y="22" font-size="3.6" font-weight="800" fill="#14213d">nicho</text>
+    </g>
+  </svg>
+  <p>Exemplos de nichos que funcionam em POD: profissões (enfermagem, professores), hobbies (pesca, crochê, corrida), pets de raça específica, cidades e orgulho local, humor de um público definido. Comecem com <b>um nicho</b> e 10 a 20 estampas, em vez de 200 estampas soltas.</p>
+  <div class="rodape"><span>4 · Onde vender</span><span>7</span></div>
+</section>
+
+<!-- ================= 5. DINHEIRO E IMPOSTOS ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--ambar)">5</div><div><h2>Dinheiro, impostos e regras</h2><div class="sub">Visão de quem mora no Brasil. Confirmem tudo com um contador.</div></div></div>
+  <h3>Como o dinheiro chega</h3>
+  <svg viewBox="0 0 180 30" width="100%">
+    <defs><marker id="s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5d6b82"/></marker></defs>
+    <g font-family="Segoe UI, Arial" text-anchor="middle">
+      <rect x="0" y="6" width="40" height="18" rx="3" fill="#fff0eb"/><text x="20" y="14" font-size="3.8" font-weight="700" fill="#14213d">Venda em US$</text><text x="20" y="19.5" font-size="2.9" fill="#5d6b82">cliente paga o Etsy</text>
+      <rect x="70" y="6" width="40" height="18" rx="3" fill="#eaf1ff"/><text x="90" y="14" font-size="3.8" font-weight="700" fill="#14213d">Etsy Payments</text><text x="90" y="19.5" font-size="2.9" fill="#5d6b82">desconta taxas e custo</text>
+      <rect x="140" y="6" width="40" height="18" rx="3" fill="#e6f7f1"/><text x="160" y="14" font-size="3.8" font-weight="700" fill="#14213d">Conta no Brasil</text><text x="160" y="19.5" font-size="2.9" fill="#5d6b82">em reais ou via Wise</text>
+    </g>
+    <g stroke="#5d6b82" stroke-width=".7" marker-end="url(#s2)"><path d="M40 15 H69"/><path d="M110 15 H139"/></g>
+  </svg>
+  <div class="grade2">
+    <div class="cartao"><h4>Receber</h4><ul><li><b>Etsy Payments</b> paga em conta bancária; fontes indicam reais direto para o Brasil <span class="est">[confirmar]</span></li><li><b>Wise</b>: pessoa física no Brasil abre conta e recebe em dólar</li><li><b>Payoneer / Stripe</b>: elegibilidade para PF brasileira <span class="est">[não confirmada]</span></li></ul></div>
+    <div class="cartao"><h4>Fornecedor</h4><ul><li>Printify/Printful cobram o custo no cartão de crédito internacional (ou saldo pré-pago)</li><li>O cartão tem IOF e spread: contem isso no custo</li><li>O Etsy paga depois; o fornecedor cobra na hora: tenham um caixa pequeno</li></ul></div>
+  </div>
+  <div class="grade3" style="margin-top:3mm">
+    <div class="cartao" style="border-top:4px solid var(--ambar)"><h4>Imposto no Brasil</h4>Renda do exterior como pessoa física vai no <b>carnê-leão</b>, mês a mês, convertendo pela cotação PTAX. Depois, com volume, CNPJ (MEI se a atividade couber).</div>
+    <div class="cartao" style="border-top:4px solid var(--azul)"><h4>Imposto nos EUA</h4>O <b>sales tax</b> é recolhido pelo Etsy (marketplace). Em loja própria vira problema nosso: outro motivo para começar no Etsy.</div>
+    <div class="cartao" style="border-top:4px solid var(--coral)"><h4>IOF e câmbio</h4>Fontes divergem (0% a 0,38%) para PF recebendo do exterior <span class="est">[não confirmado]</span>. Planejem com 0,38% + spread do banco.</div>
+  </div>
+  <div class="caixa alerta"><b class="t">Direitos autorais: a causa nº 1 de loja suspensa</b>Nada de personagens, logos, times, frases de marcas ou "inspirado em". Antes de usar uma frase, busquem no USPTO (registro de marcas dos EUA, grátis). Arte de IA: sigam a política do Etsy e prefiram arte autoral. Fontes e imagens só com licença comercial.</div>
+  <div class="caixa info"><b class="t">LLC nos EUA? Ainda não.</b>Abre portas (Stripe, conta americana), mas custa de US$ 100 a 800+ por ano <span class="est">[estimativa]</span> e cria obrigações nos dois países. Só com vendas consistentes.</div>
+  <div class="rodape"><span>5 · Dinheiro e impostos</span><span>8</span></div>
+</section>
+
+<!-- ================= 6. TRÊS OPÇÕES ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--coral)">6</div><div><h2>Três opções de implementação</h2><div class="sub">Do mais simples e barato ao mais completo.</div></div></div>
+  <div class="opcao" style="border-color:var(--verde); background:var(--verde-c)">
+    <h4 style="color:var(--verde)">A · Etsy + Printify, painel só lendo <span class="selo s-verde">recomendada</span></h4>
+    <div class="grade2" style="gap:3mm"><div><b>Passo a passo:</b> loja no Etsy → conta grátis no Printify → conectar os dois (1 clique) → publicar 10 a 20 produtos → token de leitura da API no painel.</div>
+    <div><b>Automático:</b> pedido, produção, rastreio e aviso ao cliente. <b>Painel:</b> lê pedidos e custos, converte para reais, mostra lucro. <b>Custo:</b> ~US$ 4 em anúncios do Etsy. <b>Risco:</b> concorrência no Etsy.</div></div>
+  </div>
+  <div style="height:3mm"></div>
+  <div class="opcao" style="border-color:var(--azul); background:var(--azul-c)">
+    <h4 style="color:var(--azul)">B · Loja própria (Shopify) + Printful ou Gelato</h4>
+    <div class="grade2" style="gap:3mm"><div><b>Passo a passo:</b> Shopify → app do Printful/Gelato → domínio próprio → anúncios no Instagram/TikTok → painel lê Shopify e fornecedor.</div>
+    <div><b>Automático:</b> igual à A, mais controle da marca e dos dados do cliente. <b>Custo:</b> US$ 29 a 39/mês + anúncios. <b>Risco:</b> sem tráfego, não vende; sales tax fica conosco. <b>Quando:</b> depois de achar o produto que vende.</div></div>
+  </div>
+  <div style="height:3mm"></div>
+  <div class="opcao" style="border-color:var(--roxo); background:var(--roxo-c)">
+    <h4 style="color:var(--roxo)">C · Multicanal com o painel escolhendo o fornecedor</h4>
+    <div class="grade2" style="gap:3mm"><div><b>Passo a passo:</b> Etsy + Amazon Merch + loja → 2 ou 3 fornecedores → painel recebe todos os pedidos e indica (ou envia) para o fornecedor mais barato/rápido.</div>
+    <div><b>Automático:</b> quase tudo, inclusive a escolha do fornecedor. <b>Custo:</b> grátis em ferramentas, mas muitas horas de programação. <b>Risco:</b> erro de automação gera pedido errado. <b>Quando:</b> só com volume (centenas de pedidos/mês).</div></div>
+  </div>
+  <h3>Lado a lado</h3>
+  <table>
+    <tr><th>Opção</th><th>Custo mensal</th><th>Esforço técnico</th><th>Tempo até 1ª venda</th><th>Potencial</th></tr>
+    <tr><td><b>A</b> Etsy + Printify</td><td class="sim">~US$ 0</td><td>Baixo</td><td>1 a 4 semanas</td><td>Médio</td></tr>
+    <tr><td><b>B</b> Shopify + Printful/Gelato</td><td class="talvez">US$ 29+ e anúncios</td><td>Médio</td><td>1 a 3 meses</td><td>Alto (marca)</td></tr>
+    <tr><td><b>C</b> Multicanal + roteamento</td><td class="sim">~US$ 0 em ferramentas</td><td class="nao">Alto</td><td>Depende de A/B</td><td>Alto (escala)</td></tr>
+  </table>
+  <div class="rodape"><span>6 · Opções</span><span>9</span></div>
+</section>
+
+<!-- ================= 7. NO PAINEL ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--tinta)">7</div><div><h2>Como entra no nosso painel</h2><div class="sub">O painel já calcula lucro de Mercado Livre e Shopee; os EUA viram mais um canal.</div></div></div>
+  <svg viewBox="0 0 180 74" width="100%">
+    <g font-family="Segoe UI, Arial">
+      <rect x="0" y="0" width="180" height="74" rx="5" fill="#f6f8fc" stroke="#e3e8f0"/>
+      <rect x="0" y="0" width="38" height="74" rx="5" fill="#14213d"/>
+      <g font-size="3.3" fill="#c8d0e6"><text x="6" y="12">Visão geral</text><text x="6" y="20">Vendas</text><text x="6" y="28">Produtos</text><text x="6" y="36">Fornecedores</text></g>
+      <rect x="3" y="40" width="32" height="7" rx="2" fill="#ff6b4a"/><text x="6" y="44.8" font-size="3.3" fill="#fff" font-weight="700">EUA (novo)</text>
+      <text x="44" y="10" font-size="5" font-weight="800" fill="#14213d">Vendas nos EUA · dezembro</text>
+      <g>
+        <rect x="44" y="15" width="40" height="18" rx="3" fill="#fff" stroke="#e3e8f0"/><text x="48" y="21" font-size="2.9" fill="#5d6b82">Faturado</text><text x="48" y="29" font-size="5.5" font-weight="800" fill="#14213d">US$ 749</text>
+        <rect x="88" y="15" width="40" height="18" rx="3" fill="#fff" stroke="#e3e8f0"/><text x="92" y="21" font-size="2.9" fill="#5d6b82">Lucro em reais</text><text x="92" y="29" font-size="5.5" font-weight="800" fill="#0f9d76">R$ 1.740</text>
+        <rect x="132" y="15" width="42" height="18" rx="3" fill="#fff" stroke="#e3e8f0"/><text x="136" y="21" font-size="2.9" fill="#5d6b82">Em produção</text><text x="136" y="29" font-size="5.5" font-weight="800" fill="#f2a516">4 pedidos</text>
+      </g>
+      <rect x="44" y="37" width="130" height="32" rx="3" fill="#fff" stroke="#e3e8f0"/>
+      <g fill="#2563eb"><rect x="50" y="56" width="6" height="9" rx="1"/><rect x="60" y="51" width="6" height="14" rx="1"/><rect x="70" y="53" width="6" height="12" rx="1"/><rect x="80" y="46" width="6" height="19" rx="1"/><rect x="90" y="49" width="6" height="16" rx="1"/><rect x="100" y="43" width="6" height="22" rx="1"/></g>
+      <text x="112" y="46" font-size="3.2" fill="#14213d" font-weight="700">Pedido #1043</text><text x="112" y="51" font-size="2.9" fill="#5d6b82">Printify · enviado</text><text x="112" y="56" font-size="2.9" fill="#0f9d76">lucro R$ 57,90</text>
+      <text x="112" y="63" font-size="2.6" fill="#94a3b8">valores ilustrativos</text>
+    </g>
+  </svg>
+  <h3>O que seria construído (em linguagem simples)</h3>
+  <div class="grade2">
+    <div class="cartao"><h4>Conexões</h4><ul><li><b>Printify</b> (ou Printful/Gelato): colar um token de leitura nas Configurações</li><li><b>Webhook</b>: o fornecedor avisa quando o pedido é enviado</li><li><b>Etsy</b> (opcional): ler preço pago e taxas; a API do Etsy exige aprovar um app</li><li><b>Dólar</b>: cotação PTAX do Banco Central, API pública e grátis</li></ul></div>
+    <div class="cartao"><h4>Telas e cálculos</h4><ul><li>Canal novo "EUA" em Vendas, com moeda US$</li><li>Lucro por pedido em dólar <b>e</b> em reais (câmbio do dia guardado)</li><li>Alerta de pedido parado na produção</li><li>Ranking de estampas que mais vendem nos EUA vs. Brasil</li></ul></div>
+  </div>
+  <div class="caixa info"><b class="t">Encaixe no plano atual</b>O banco do painel já tem canais, pedidos, itens, custos de fornecedor e webhooks. Para os EUA faltam: moeda do pedido, valores em US$ e a taxa de câmbio usada. É uma etapa nova <b>depois</b> das fases 2 a 6 em andamento (Mercado Livre e Shopee primeiro).</div>
+  <div class="caixa atencao"><b class="t">Regra de segurança que vamos manter</b>O painel só <b>lê</b>. Criar pedido, mudar preço ou cancelar continua sendo feito por vocês na loja ou no fornecedor, até decidirmos o contrário.</div>
+  <div class="rodape"><span>7 · No painel</span><span>10</span></div>
+</section>
+
+<!-- ================= 8. PLANO EM FASES ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--verde)">8</div><div><h2>Plano em fases</h2><div class="sub">Cada fase tem meta. Bateu a meta, segue; não bateu, ajusta ou para com prejuízo pequeno.</div></div></div>
+  <svg viewBox="0 0 180 50" width="100%">
+    <g font-family="Segoe UI, Arial">
+      <line x1="6" y1="14" x2="176" y2="14" stroke="#e3e8f0" stroke-width="2"/>
+      <g text-anchor="middle">
+        <circle cx="18" cy="14" r="6" fill="#2563eb"/><text x="18" y="16" font-size="5" fill="#fff" font-weight="800">0</text>
+        <circle cx="58" cy="14" r="6" fill="#0f9d76"/><text x="58" y="16" font-size="5" fill="#fff" font-weight="800">1</text>
+        <circle cx="100" cy="14" r="6" fill="#f2a516"/><text x="100" y="16" font-size="5" fill="#fff" font-weight="800">2</text>
+        <circle cx="140" cy="14" r="6" fill="#ff6b4a"/><text x="140" y="16" font-size="5" fill="#fff" font-weight="800">3</text>
+        <circle cx="172" cy="14" r="4" fill="#7c4dff"/>
+        <text x="18" y="27" font-size="3.6" font-weight="700" fill="#14213d">Semana 1–2</text><text x="18" y="32" font-size="2.9" fill="#5d6b82">preparar</text>
+        <text x="58" y="27" font-size="3.6" font-weight="700" fill="#14213d">Mês 1</text><text x="58" y="32" font-size="2.9" fill="#5d6b82">lançar</text>
+        <text x="100" y="27" font-size="3.6" font-weight="700" fill="#14213d">Meses 2–3</text><text x="100" y="32" font-size="2.9" fill="#5d6b82">validar</text>
+        <text x="140" y="27" font-size="3.6" font-weight="700" fill="#14213d">Mês 4+</text><text x="140" y="32" font-size="2.9" fill="#5d6b82">formalizar e escalar</text>
+        <text x="172" y="27" font-size="3.6" font-weight="700" fill="#14213d">Depois</text><text x="172" y="32" font-size="2.9" fill="#5d6b82">B ou C</text>
+      </g>
+    </g>
+  </svg>
+  <table>
+    <tr><th style="width:15%">Fase</th><th style="width:44%">O que fazer</th><th style="width:13%">Custo</th><th>Meta para seguir</th></tr>
+    <tr><td><b>0 · Preparar</b><br>sem. 1–2</td><td>Conversa com contador; escolher titular da loja; Wise; contas grátis no Printify e Etsy; escolher 1 nicho; 10–20 estampas próprias; checar marcas no USPTO</td><td class="sim">US$ 0</td><td>20 estampas prontas e aprovadas pelos dois</td></tr>
+    <tr><td><b>1 · Lançar</b><br>mês 1</td><td>Publicar 20 anúncios; pedir amostra dos 2 produtos principais; preencher anúncios com boas fotos e tags; planilha de pedidos</td><td>~US$ 4 + amostras</td><td>Visitas crescendo; primeira venda</td></tr>
+    <tr><td><b>2 · Validar</b><br>meses 2–3</td><td>Mais 20–40 estampas no que teve visita; ajustar preço; testar moletom/caneca; ligar o painel à API do Printify</td><td>~US$ 10</td><td><b>30+ vendas/mês</b> e lucro positivo em reais</td></tr>
+    <tr><td><b>3 · Formalizar</b><br>mês 4+</td><td>CNPJ com o contador; avaliar plano pago do fornecedor (se o desconto pagar a mensalidade); Etsy Ads com orçamento pequeno</td><td>conforme CNPJ</td><td>Lucro cobre impostos e tempo</td></tr>
+    <tr><td><b>Depois</b></td><td>Opção B (marca própria) ou C (multicanal), conforme o que vendeu</td><td>a decidir</td><td>—</td></tr>
+  </table>
+  <div class="caixa dica"><b class="t">Quando parar</b>Se depois de 90 dias e 60+ estampas publicadas não houver venda recorrente, o prejuízo foi pequeno (tempo de arte e poucos dólares). Mudem de nicho uma vez antes de desistir.</div>
+  <div class="rodape"><span>8 · Plano</span><span>11</span></div>
+</section>
+
+<!-- ================= 8b. CHECKLIST ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--verde)">✓</div><div><h2>Checklist dos próximos passos</h2><div class="sub">Para imprimir e ir marcando.</div></div></div>
+  <div class="grade2">
+    <div>
+      <h3 style="margin-top:0">Negócio</h3>
+      <ul class="check">
+        <li>Marcar 1 hora com um contador (renda do exterior, carnê-leão, quem é o titular)</li>
+        <li>Definir o sócio titular da loja e como dividir o lucro</li>
+        <li>Abrir conta na Wise e ver como o Etsy paga para o Brasil</li>
+        <li>Escolher o nicho (cruzar: gostamos × tem busca × pouca briga)</li>
+        <li>Criar 10 a 20 estampas próprias</li>
+        <li>Conferir frases e nomes no USPTO</li>
+        <li>Pedir cadastro no Amazon Merch on Demand</li>
+      </ul>
+      <h3>Lojas e fornecedor</h3>
+      <ul class="check">
+        <li>Criar conta grátis no Printify e escolher uma gráfica bem avaliada nos EUA</li>
+        <li>Conferir custo real de camiseta, moletom e caneca</li>
+        <li>Abrir a loja no Etsy e conectar ao Printify</li>
+        <li>Informar o parceiro de produção nos anúncios</li>
+        <li>Pedir amostras dos produtos principais</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Painel</h3>
+      <ul class="check">
+        <li>Terminar as fases 2 a 6 (Mercado Livre, Shopee, lucro)</li>
+        <li>Gerar um token de <b>leitura</b> da API do Printify (feito por vocês)</li>
+        <li>Adicionar o canal "EUA" com moeda em dólar</li>
+        <li>Puxar a cotação PTAX do Banco Central</li>
+        <li>Webhook de pedido enviado</li>
+        <li>Tela de lucro por pedido em US$ e R$</li>
+      </ul>
+      <h3>Acompanhamento semanal</h3>
+      <ul class="check">
+        <li>Visitas e favoritos por anúncio</li>
+        <li>Vendas e lucro em reais</li>
+        <li>Pedidos atrasados na produção</li>
+        <li>Mensagens de clientes respondidas em até 24 h</li>
+      </ul>
+      <div class="caixa info"><b class="t">Quem faz o quê</b>Contas, senhas, tokens e pagamentos: sempre vocês. A parte de código do painel: o Claude.</div>
+    </div>
+  </div>
+  <div class="rodape"><span>8 · Checklist</span><span>12</span></div>
+</section>
+
+<!-- ================= 9. RISCOS E FONTES ================= -->
+<section class="pagina">
+  <div class="faixa"><div class="num" style="background:var(--coral)">9</div><div><h2>Riscos e o que não foi confirmado</h2><div class="sub">Honestidade antes de investir tempo.</div></div></div>
+  <div class="grade3">
+    <div class="cartao" style="border-top:4px solid var(--coral)"><h4>Saturação</h4>POD no Etsy é disputado. Nicho específico e arte boa contam mais que catálogo grande.</div>
+    <div class="cartao" style="border-top:4px solid var(--ambar)"><h4>Conta suspensa</h4>Marca registrada, falta de informar o parceiro de produção, atendimento ruim. O saldo fica retido.</div>
+    <div class="cartao" style="border-top:4px solid var(--azul)"><h4>Qualidade</h4>Não vemos a peça. Amostras e gráfica bem avaliada. Defeito costuma ser coberto pelo fornecedor.</div>
+    <div class="cartao" style="border-top:4px solid var(--roxo)"><h4>Inglês e fuso</h4>Respostas prontas + tradutor resolvem; responder rápido importa.</div>
+    <div class="cartao" style="border-top:4px solid var(--verde)"><h4>Câmbio</h4>Dólar sobe ou cai e muda o lucro em reais. Preço e custo em dólar protegem em parte.</div>
+    <div class="cartao" style="border-top:4px solid var(--tinta)"><h4>Margem</h4>Anúncio pago e devoluções comem o lucro. Testar orgânico primeiro.</div>
+  </div>
+  <div class="caixa atencao"><b class="t">Não conseguimos confirmar em fonte oficial</b>Tabela oficial de taxas do Etsy (página bloqueou a leitura; números de terceiros) · se o Etsy paga em reais para PF brasileira · IOF para PF (0% ou 0,38%) · Payoneer/Stripe para PF brasileira · TikTok Shop EUA para PF · plano grátis da Gooten · produção de roupa da Prodigi nos EUA · preços exatos (variam por modelo, cor e estado). <b>Este documento não é aconselhamento jurídico nem contábil.</b></div>
+  <h3>Fontes (acessadas em 10/12/2026)</h3>
+  <ol class="fontes">
+    <li>Printify vs Gelato e API: printify.com/printify-vs-gelato · developers.printify.com · printify.com/etsy</li>
+    <li>Printful vs Gelato e API: printful.com/printful-vs-gelato · developers.printful.com</li>
+    <li>Gelato, API e webhooks: developers.gelato.com/docs/webhooks · gelato.com/order-flow</li>
+    <li>Gooten, integrações e API: gooten.com/integrations · gooten.com/print-on-demand/gooten-api</li>
+    <li>SPOD, API grátis: spod.com/integrations/api · apps.shopify.com/spreadconnect</li>
+    <li>CustomCat, planos Lite e PRO: help.customcat.com/customcat-plan-comparison-overview</li>
+    <li>Prodigi, API e conta grátis: prodigi.com/print-api · prodigi.com/faq/integrations</li>
+    <li>Dimona via Order Desk: help.orderdesk.com/article/908-dimona-integration</li>
+    <li>Comparativo de custos 2026: makingsenseofcents.com/2026/06/gelato-vs-printify-vs-printful.html · podbase.com/blogs/printify-vs-gelato</li>
+    <li>Etsy: etsy.com/legal/fees (não abriu) · help.etsy.com/hc/articles/360000343968 (sales tax) · globalfeecalculator.com/etsy-fee-brazil</li>
+    <li>Amazon Merch: merchinformer.com (retenção de imposto) · TikTok Shop: mds.co/blog/tiktok-shop-seller-requirements</li>
+    <li>Shopify, preços: shopify.com/pricing · nerdwallet.com (comparativo)</li>
+    <li>Wise Brasil: wise.com/br/receive-money · IOF: contabilidadezen.com.br · carnê-leão: freelasemcrise.com.br</li>
+    <li>Regras de POD no Etsy: listybox.com/blog/etsy-print-on-demand-rules-policies-disclosure-2026 · saturação: merchize.com</li>
+  </ol>
+  <div class="rodape"><span>9 · Riscos e fontes</span><span>13</span></div>
+</section>
+
+</body>
+</html>
